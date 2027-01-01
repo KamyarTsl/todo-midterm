@@ -1,10 +1,10 @@
 digraph DomainModel {
-    graph [rankdir=LR, nodesep=0.50, bgcolor="transparent"];
+    graph [rankdir=TB, nodesep=0.50, bgcolor="transparent"];
     node [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#f4faf8"];
     edge [fontname="DejaVu Sans", fontsize=9];
     User [label="{«entity» User|id: long\lusername: Username\lpasswordHash: String\l|username(): Username\l}"];
     TaskList [label="{«entity» TaskList|id: long\lownerId: long\lname: ListName\l|name(): ListName\l}"];
-    Task [label="{«entity» Task|id: long\llistId: long\ltitle: TaskTitle\lpriority: Priority\ldueDate: LocalDate [0..1]\lcompleted: boolean\l|revise(title: TaskTitle, priority: Priority, dueDate: LocalDate, changeDueDate: boolean, today: LocalDate): Task\lrequireOpen(): void\lwithStatus(completed: boolean): Task\lisOverdue(today: LocalDate): boolean\lvalidateDueDate(dueDate: LocalDate, today: LocalDate): void\l}"];
+    Task [label="{«entity» Task|id: long\llistId: long\ltitle: TaskTitle\lpriority: Priority\ldueDate: LocalDate [0..1]\lcompleted: boolean\l|revise(title: TaskTitle, priority: Priority,\l  dueDate: LocalDate, changeDueDate: boolean, today: LocalDate): Task\lrequireOpen(): void\lwithStatus(completed: boolean): Task\lisOverdue(today: LocalDate): boolean\lvalidateDueDate(dueDate: LocalDate, today: LocalDate): void\l}"];
     Username [label="{«value object» Username|value: String\l|Username(value: String)\lvalue(): String\l}"];
     ListName [label="{«value object» ListName|value: String\l|ListName(value: String)\lvalue(): String\l}"];
     TaskTitle [label="{«value object» TaskTitle|value: String\l|TaskTitle(value: String)\lvalue(): String\l}"];
