@@ -11,10 +11,12 @@ public record Task(long id, long listId, TaskTitle title, Priority priority,
     }
 
     public Task revise(TaskTitle newTitle, Priority newPriority, LocalDate newDueDate,
-                       LocalDate today) {
+                       boolean changeDueDate, LocalDate today) {
         requireOpen();
-        validateDueDate(newDueDate, today);
-        return new Task(id, listId, newTitle, newPriority, newDueDate, false);
+        if (changeDueDate) {
+            validateDueDate(newDueDate, today);
+        }
+        return new Task(id, listId, newTitle, newPriority, changeDueDate ? newDueDate : dueDate, false);
     }
 
     public void requireOpen() {

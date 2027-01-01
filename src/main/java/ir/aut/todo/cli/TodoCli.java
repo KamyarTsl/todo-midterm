@@ -136,9 +136,9 @@ public final class TodoCli {
         String title = read("عنوان جدید یا Enter برای حفظ عنوان:");
         Priority priority = readPriority("اولویت جدید [1 کم، 2 متوسط، 3 زیاد] یا Enter برای حفظ:");
         String dateText = read("مهلت جدید YYYY-MM-DD، خط تیره برای حذف، Enter برای حفظ:").strip();
-        LocalDate dueDate = dateText.isEmpty() ? original.dueDate() : parseDate(dateText);
+        LocalDate dueDate = dateText.equals("-") ? null : parseDate(dateText);
         service.editTask(taskId, title.isEmpty() ? original.title().value() : title,
-                priority == null ? original.priority() : priority, dueDate);
+                priority == null ? original.priority() : priority, dueDate, !dateText.isEmpty());
         output.println("کار ویرایش شد.");
     }
 
@@ -207,7 +207,7 @@ public final class TodoCli {
     }
 
     private LocalDate parseDate(String input) {
-        if (input.isEmpty() || input.equals("-")) {
+        if (input.isEmpty()) {
             return null;
         }
         try {

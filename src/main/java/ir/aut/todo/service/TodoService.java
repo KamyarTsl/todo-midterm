@@ -124,9 +124,10 @@ public final class TodoService {
         return original;
     }
 
-    public Task editTask(long id, String rawTitle, Priority priority, LocalDate dueDate) {
+    public Task editTask(long id, String rawTitle, Priority priority, LocalDate dueDate,
+                         boolean changeDueDate) {
         Task original = editableTask(id);
-        Task modified = original.revise(new TaskTitle(rawTitle), priority, dueDate, LocalDate.now(clock));
+        Task modified = original.revise(new TaskTitle(rawTitle), priority, dueDate, changeDueDate, LocalDate.now(clock));
         tasks.put(id, modified);
         return modified;
     }
