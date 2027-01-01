@@ -1,0 +1,21 @@
+digraph Story {
+graph [fontname="Noto Naskh Arabic", bgcolor="transparent", rankdir=LR, nodesep=0.22, ranksep=0.60];
+node [fontname="Noto Naskh Arabic", fontsize=14]; edge [fontname="Noto Naskh Arabic", fontsize=12];
+actor [shape=ellipse,label="کاربر"]; app [shape=ellipse,label="برنامه"];
+subgraph cluster_0 { label="مسیر اصلی"; fontname="Noto Naskh Arabic"; color="#1a6c5a";
+n00 [shape=box,label="1 · شناسه کار را وارد می‌کند"];
+n01 [shape=box,label="2 · مالکیت را بررسی می‌کند و برای کار پیدا‌شده تأیید می‌خواهد"];
+n02 [shape=box,label="3 · کاربر تأیید می‌کند و برنامه کار را حذف می‌کند"];
+n00 -> n01;
+n01 -> n02;
+}
+subgraph cluster_1 { label="مسیر جایگزین"; fontname="Noto Naskh Arabic"; color="#9e4138";
+n10 [shape=box,label="1 · کار پیدا نمی‌شود یا کاربر انصراف می‌دهد"];
+n11 [shape=box,label="2 · پیام مناسب را نمایش می‌دهد و چیزی حذف نمی‌کند"];
+n10 -> n11;
+}
+i [shape=note,label="شناسه و تأیید یا انصراف"];
+work [shape=note,label="کار در هر وضعیت"];
+o [shape=note,label="نتیجه حذف"];
+actor -> i -> n00; app -> work -> n01; n02 -> o; i -> n10; n11 -> o;
+}
