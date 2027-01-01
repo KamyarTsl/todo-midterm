@@ -1,56 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 600" role="img" aria-label="Edit task UML sequence">
 <defs><marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 4L0 8" fill="none" stroke="#30524a"/></marker></defs>
 <rect x="7.5" y="16" width="119" height="36" fill="#edf6f3" stroke="#50796e"/>
-<text x="67" y="38" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="normal" fill="#1f3531">User</text>
+<text x="67" y="38" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">User</text>
 <path d="M67 52L67 577" stroke="#30524a" fill="none" stroke-dasharray="5 4"/>
 <rect x="170.5" y="16" width="119" height="36" fill="#edf6f3" stroke="#50796e"/>
-<text x="230" y="38" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="normal" fill="#1f3531">cli : TodoCli</text>
+<text x="230" y="30" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">cli :<tspan x="230" dy="16">TodoCli</tspan></text>
 <path d="M230 52L230 577" stroke="#30524a" fill="none" stroke-dasharray="5 4"/>
 <rect x="357.5" y="16" width="119" height="36" fill="#edf6f3" stroke="#50796e"/>
-<text x="417" y="38" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="normal" fill="#1f3531">service : TaskService</text>
+<text x="417" y="30" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">service :<tspan x="417" dy="16">TaskService</tspan></text>
 <path d="M417 52L417 577" stroke="#30524a" fill="none" stroke-dasharray="5 4"/>
 <rect x="532.0" y="16" width="158" height="36" fill="#edf6f3" stroke="#50796e"/>
-<text x="611" y="38" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="normal" fill="#1f3531">lists : TaskListRepository</text>
+<text x="611" y="30" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">lists :<tspan x="611" dy="16">TaskListRepository</tspan></text>
 <path d="M611 52L611 577" stroke="#30524a" fill="none" stroke-dasharray="5 4"/>
 <rect x="739.0" y="16" width="158" height="36" fill="#edf6f3" stroke="#50796e"/>
-<text x="818" y="38" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="11" font-weight="normal" fill="#1f3531">tasks : TaskRepository</text>
+<text x="818" y="30" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">tasks :<tspan x="818" dy="16">TaskRepository</tspan></text>
 <path d="M818 52L818 577" stroke="#30524a" fill="none" stroke-dasharray="5 4"/>
 <path d="M67 84L230 84" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="148.5" y="78" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">Choose edit and enter ID</text>
+<text x="148.5" y="78" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">Choose edit and enter ID</text>
 <path d="M230 112L417 112" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="323.5" y="106" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">editableTask(id)</text>
+<text x="323.5" y="106" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">editableTask(id)</text>
 <path d="M417 140L818 140" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="617.5" y="134" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">findById(id)</text>
+<text x="617.5" y="134" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">findById(id)</text>
 <path d="M818 167L417 167" stroke="#30524a" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="617.5" y="161" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">existing task</text>
+<text x="617.5" y="161" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">existing task</text>
 <path d="M417 193L611 193" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="514.0" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">findById(task.listId)</text>
+<text x="514.0" y="187" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">findById(task.listId)</text>
 <path d="M611 218L417 218" stroke="#30524a" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="514.0" y="212" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">owned list</text>
+<text x="514.0" y="212" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">owned list</text>
 <path d="M417 247L230 247" stroke="#30524a" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="323.5" y="241" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">editable task</text>
+<text x="323.5" y="241" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">editable task</text>
 <path d="M67 274L230 274" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="148.5" y="268" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">Enter new values</text>
+<text x="148.5" y="268" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">Enter new values</text>
 <path d="M230 302L417 302" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="323.5" y="296" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">editTask(id, title, priority, dueDate, changeDueDate)</text>
+<text x="323.5" y="283" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">editTask(id, title, priority,<tspan x="323.5" dy="16">dueDate, changeDueDate)</tspan></text>
 <rect x="260" y="316" width="640" height="36" fill="#ffffff" stroke="#b3c9c2"/>
-<text x="273" y="338" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">Recheck ownership and status, then call Task.revise(...)</text>
+<text x="273" y="338" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">Recheck ownership and status, then call Task.revise(...)</text>
 <rect x="15" y="363" width="884" height="198" fill="none" stroke="#50796e"/>
 <rect x="15" y="363" width="50" height="21" fill="#edf6f3" stroke="#50796e"/>
-<text x="25" y="378" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="bold" fill="#1f3531">alt</text>
-<text x="75" y="380" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">[All values valid]</text>
+<text x="25" y="378" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="bold" fill="#1f3531">alt</text>
+<text x="75" y="380" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">[All values valid]</text>
 <path d="M417 411L818 411" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="617.5" y="405" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">save(replacement)</text>
+<text x="617.5" y="405" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">save(replacement)</text>
 <path d="M818 439L417 439" stroke="#30524a" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="617.5" y="433" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">saved</text>
+<text x="617.5" y="433" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">saved</text>
 <path d="M417 464L230 464" stroke="#30524a" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="323.5" y="458" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">updated task</text>
+<text x="323.5" y="458" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">updated task</text>
 <path d="M230 487L67 487" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="148.5" y="481" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">Report success</text>
+<text x="148.5" y="480" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">Report success</text>
 <path d="M15 504L899 504" stroke="#30524a" fill="none" stroke-dasharray="5 4"/>
-<text x="26" y="523" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">[Validation fails]</text>
+<text x="26" y="523" text-anchor="start" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">[Validation fails]</text>
 <path d="M417 540L230 540" stroke="#30524a" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="323.5" y="534" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">DomainException</text>
+<text x="323.5" y="534" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">DomainException</text>
 <path d="M230 555L67 555" stroke="#30524a" fill="none" marker-end="url(#arrow)"/>
-<text x="148.5" y="549" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="12" font-weight="normal" fill="#1f3531">Show error</text>
+<text x="148.5" y="549" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="15" font-weight="normal" fill="#1f3531">Show error</text>
 </svg>

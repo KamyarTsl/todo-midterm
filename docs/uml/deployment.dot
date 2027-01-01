@@ -3,10 +3,10 @@ digraph Deployment {
   node [shape=box, style=filled, fillcolor="#edf6f3", fontname="DejaVu Sans", fontsize=11];
   edge [fontname="DejaVu Sans", fontsize=10];
   subgraph cluster_machine {
-    label="«device» User workstation"; color="#50796e";
+    label="«device» User workstation"; color="#50796e"; bgcolor="white";
     terminal [label="«execution environment» Terminal"];
     subgraph cluster_jvm {
-      label="«execution environment» Java JVM (17+)"; color="#7c9d93";
+      label="«execution environment» Java JVM (17+)"; color="#7c9d93"; bgcolor="white";
       compiled [shape=note, label="«artifact» Compiled To Do List classes\nbuild/classes"];
       stores [label="Process memory\nMaps for users, lists, tasks"];
       compiled -> stores [label="in-process access"];

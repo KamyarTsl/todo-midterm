@@ -1,13 +1,13 @@
 digraph RepositoryClasses {
-  graph [rankdir=TB, ranksep=0.46, nodesep=0.30, bgcolor=transparent];
+  graph [rankdir=TB, ranksep=0.42, nodesep=0.2, bgcolor=transparent];
   node [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#edf6f3"];
   edge [fontname="DejaVu Sans", fontsize=9, color="#395a53"];
   Account [label="{AccountService|users: UserRepository}"];
   Lists [label="{ListService|lists: TaskListRepository\ltasks: TaskRepository\l}"];
   Tasks [label="{TaskService|lists: TaskListRepository\ltasks: TaskRepository\l}"];
-  UserRepo [label="{«interface» UserRepository|+findByUsername(username): Optional\<User\>\l+create(username, passwordHash): User\l}"];
+  UserRepo [label="{«interface» UserRepository|+findByUsername(username):\l   Optional\<User\>\l+create(username,\l   passwordHash): User\l}"];
   ListRepo [label="{«interface» TaskListRepository|+findById(id): Optional\<TaskList\>\l+findByOwner(ownerId): List\<TaskList\>\l+create(ownerId, name): TaskList\l+delete(id): void\l}"];
-  TaskRepo [label="{«interface» TaskRepository|+findById(id): Optional\<Task\>\l+findByList(listId): List\<Task\>\l+create(listId, title, priority, dueDate): Task\l+save(task): void\l+delete(id): void\l}"];
+  TaskRepo [label="{«interface» TaskRepository|+findById(id): Optional\<Task\>\l+findByList(listId): List\<Task\>\l+create(listId, title, priority,\l   dueDate): Task\l+save(task): void\l+delete(id): void\l}"];
   UserMem [label="{InMemoryUserRepository|-users: Map\<Username, User\>\l-nextId: long\l}"];
   ListMem [label="{InMemoryTaskListRepository|-lists: Map\<Long, TaskList\>\l-nextId: long\l}"];
   TaskMem [label="{InMemoryTaskRepository|-tasks: Map\<Long, Task\>\l-nextId: long\l}"];
@@ -23,7 +23,9 @@ digraph RepositoryClasses {
   UserMem -> UserRepo [style=dashed, arrowhead=empty, constraint=false];
   ListMem -> ListRepo [style=dashed, arrowhead=empty, constraint=false];
   TaskMem -> TaskRepo [style=dashed, arrowhead=empty, constraint=false];
-  {rank=same; UserRepo; ListRepo; TaskRepo}
-  {rank=same; UserMem; ListMem; TaskMem}
+
+
   UserRepo -> UserMem [style=invis]; ListRepo -> ListMem [style=invis]; TaskRepo -> TaskMem [style=invis];
+  UserMem -> ListRepo [style=invis];
+  ListMem -> TaskRepo [style=invis];
 }
