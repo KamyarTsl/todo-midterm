@@ -4,9 +4,12 @@ import ir.aut.todo.model.DomainException;
 import ir.aut.todo.model.Priority;
 import ir.aut.todo.model.Task;
 import ir.aut.todo.model.TaskList;
+import ir.aut.todo.repository.DataAccessException;
+import ir.aut.todo.service.AccountService;
+import ir.aut.todo.service.ListService;
 import ir.aut.todo.service.ListSummary;
 import ir.aut.todo.service.OverdueTask;
-import ir.aut.todo.service.TodoService;
+import ir.aut.todo.service.TaskService;
 import java.io.BufferedReader;
 import java.io.EOFException;
 import java.io.IOException;
@@ -25,12 +28,17 @@ public final class TodoCli {
             ۷ افزودن کار · ۸ کارهای فهرست · ۹ ویرایش کار · ۱۰ تغییر وضعیت
             ۱۱ حذف کار · ۱۲ عقب‌افتاده‌ها · ۰ پایان""";
 
-    private final TodoService service;
+    private final AccountService accounts;
+    private final ListService lists;
+    private final TaskService tasks;
     private final BufferedReader input;
     private final PrintWriter output;
 
-    public TodoCli(TodoService service, Reader input, Writer output) {
-        this.service = service;
+    public TodoCli(AccountService accounts, ListService lists, TaskService tasks,
+                   Reader input, Writer output) {
+        this.accounts = accounts;
+        this.lists = lists;
+        this.tasks = tasks;
         this.input = new BufferedReader(input);
         this.output = new PrintWriter(output, true);
     }
@@ -38,7 +46,7 @@ public final class TodoCli {
     public void run() throws IOException {
         output.println("مدیریت کارهای روزانه");
         while (true) {
-            output.println(service.isSignedIn() ? USER_MENU : GUEST_MENU);
+            output.println(accounts.isSignedIn() ? USER_MENU : GUEST_MENU);
             try {
                 String choice = read("شماره عملیات:").strip();
                 if (choice.equals("0")) {
@@ -49,6 +57,8 @@ public final class TodoCli {
                 return;
             } catch (DomainException error) {
                 output.println(error.getMessage());
+            } catch (DataAccessException error) {
+                output.println("خطا در دسترسی به داده‌ها.");
             }
         }
     }
@@ -62,36 +72,36 @@ public final class TodoCli {
             throw new DomainException("گزینه نامعتبر است.");
         }
         boolean guestOperation = choice.equals("1") || choice.equals("2");
-        if (!guestOperation && !service.isSignedIn()) {
+        if (!guestOperation && !accounts.isSignedIn()) {
             throw new DomainException("ابتدا وارد حساب شوید.");
         }
-        if (guestOperation && service.isSignedIn()) {
+        if (guestOperation && accounts.isSignedIn()) {
             throw new DomainException("ابتدا از حساب فعلی خارج شوید.");
         }
         switch (choice) {
             case "1" -> {
-                service.register(read("نام کاربری:"), read("رمز عبور:"));
+                accounts.register(read("نام کاربری:"), read("رمز عبور:"));
                 output.println("ثبت‌نام انجام شد.");
             }
             case "2" -> {
-                service.login(read("نام کاربری:"), read("رمز عبور:"));
+                accounts.login(read("نام کاربری:"), read("رمز عبور:"));
                 output.println("ورود انجام شد.");
             }
             case "3" -> {
-                service.logout();
+                accounts.logout();
                 output.println("از حساب خارج شدید.");
             }
             case "4" -> {
-                TaskList list = service.createList(read("نام فهرست:"));
+                TaskList list = lists.createList(read("نام فهرست:"));
                 output.println("فهرست ایجاد شد. شناسه: " + list.id());
             }
             case "5" -> printLists();
             case "6" -> {
-                service.deleteList(readId("شناسه فهرست:"));
+                lists.deleteList(readId("شناسه فهرست:"));
                 output.println("فهرست حذف شد.");
             }
             case "7" -> addTask();
-            case "8" -> printTasks(service.tasks(readId("شناسه فهرست:")));
+            case "8" -> printTasks(tasks.tasks(readId("شناسه فهرست:")));
             case "9" -> editTask();
             case "10" -> changeStatus();
             case "11" -> deleteTask();
@@ -101,11 +111,11 @@ public final class TodoCli {
     }
 
     private void printLists() {
-        List<ListSummary> lists = service.lists();
-        if (lists.isEmpty()) {
+        List<ListSummary> summaries = lists.lists();
+        if (summaries.isEmpty()) {
             output.println("فهرستی ندارید.");
         }
-        for (ListSummary list : lists) {
+        for (ListSummary list : summaries) {
             output.printf(Locale.ROOT, "%d | %s | انجام‌نشده: %d%n",
                     list.id(), list.name(), list.remaining());
         }
@@ -113,11 +123,11 @@ public final class TodoCli {
 
     private void addTask() throws IOException {
         long listId = readId("شناسه فهرست:");
-        service.list(listId);
+        lists.list(listId);
         String title = read("عنوان:");
         Priority priority = readPriority();
         LocalDate dueDate = parseDate(read("مهلت میلادی YYYY-MM-DD یا خالی:").strip());
-        Task task = service.addTask(listId, title, priority, dueDate);
+        Task task = tasks.addTask(listId, title, priority, dueDate);
         output.println("کار اضافه شد. شناسه: " + task.id());
     }
 
@@ -132,46 +142,46 @@ public final class TodoCli {
 
     private void editTask() throws IOException {
         long taskId = readId("شناسه کار:");
-        Task original = service.editableTask(taskId);
+        Task original = tasks.editableTask(taskId);
         String title = read("عنوان جدید یا Enter برای حفظ عنوان:");
         Priority priority = readPriority("اولویت جدید [1 کم، 2 متوسط، 3 زیاد] یا Enter برای حفظ:");
         String dateText = read("مهلت جدید YYYY-MM-DD، خط تیره برای حذف، Enter برای حفظ:").strip();
         LocalDate dueDate = dateText.equals("-") ? null : parseDate(dateText);
-        service.editTask(taskId, title.isEmpty() ? original.title().value() : title,
+        tasks.editTask(taskId, title.isEmpty() ? original.title().value() : title,
                 priority == null ? original.priority() : priority, dueDate, !dateText.isEmpty());
         output.println("کار ویرایش شد.");
     }
 
     private void changeStatus() throws IOException {
         long taskId = readId("شناسه کار:");
-        service.task(taskId);
+        tasks.task(taskId);
         boolean completed = switch (read("وضعیت جدید [1 انجام‌شده، 2 انجام‌نشده]:").strip()) {
             case "1" -> true;
             case "2" -> false;
             default -> throw new DomainException("وضعیت نامعتبر است.");
         };
-        service.changeStatus(taskId, completed);
+        tasks.changeStatus(taskId, completed);
         output.println("وضعیت کار تغییر کرد.");
     }
 
     private void deleteTask() throws IOException {
         long taskId = readId("شناسه کار:");
-        service.task(taskId);
+        tasks.task(taskId);
         String answer = read("تأیید حذف [y/N]:").strip();
         if (!answer.equalsIgnoreCase("y")) {
             output.println("حذف لغو شد.");
             return;
         }
-        service.deleteTask(taskId);
+        tasks.deleteTask(taskId);
         output.println("کار حذف شد.");
     }
 
     private void printOverdue() {
-        List<OverdueTask> tasks = service.overdueTasks();
-        if (tasks.isEmpty()) {
+        List<OverdueTask> rows = tasks.overdueTasks();
+        if (rows.isEmpty()) {
             output.println("کار عقب‌افتاده‌ای ندارید.");
         }
-        for (OverdueTask row : tasks) {
+        for (OverdueTask row : rows) {
             output.println(formatTask(row.task()) + " | فهرست: " + row.listName());
         }
     }
