@@ -1,0 +1,18 @@
+digraph DomainModel {
+    graph [rankdir=LR, nodesep=0.50, bgcolor="transparent"];
+    node [shape=record, fontname="DejaVu Sans", fontsize=10, style=filled, fillcolor="#f4faf8"];
+    edge [fontname="DejaVu Sans", fontsize=9];
+    User [label="{«entity» User|id: long\lusername: Username\lpasswordHash: String\l|username(): Username\l}"];
+    TaskList [label="{«entity» TaskList|id: long\lownerId: long\lname: ListName\l|name(): ListName\l}"];
+    Task [label="{«entity» Task|id: long\llistId: long\ltitle: TaskTitle\lpriority: Priority\ldueDate: LocalDate [0..1]\lcompleted: boolean\l|revise(title: TaskTitle, priority: Priority, dueDate: LocalDate, today: LocalDate): Task\lwithStatus(completed: boolean): Task\lisOverdue(today: LocalDate): boolean\lvalidateDueDate(dueDate: LocalDate, today: LocalDate): void\l}"];
+    Username [label="{«value object» Username|value: String\l|Username(value: String)\lvalue(): String\l}"];
+    ListName [label="{«value object» ListName|value: String\l|ListName(value: String)\lvalue(): String\l}"];
+    TaskTitle [label="{«value object» TaskTitle|value: String\l|TaskTitle(value: String)\lvalue(): String\l}"];
+    Priority [label="{«enumeration» Priority|LOW\lMEDIUM\lHIGH\l}"];
+    User -> TaskList [dir=none, taillabel="1", headlabel="0..*", label="owns"];
+    TaskList -> Task [dir=both, arrowtail=diamond, arrowhead=none, taillabel="1", headlabel="0..*", label="contains"];
+    User -> Username [dir=none, headlabel="1"];
+    TaskList -> ListName [dir=none, headlabel="1"];
+    Task -> TaskTitle [dir=none, headlabel="1"];
+    Task -> Priority [dir=none, headlabel="1"];
+}
