@@ -1,0 +1,20 @@
+digraph ApplicationComponents {
+  graph [rankdir=TB, ranksep=0.48, bgcolor=transparent];
+  node [shape=component, style=filled, fillcolor="#edf6f3", fontname="DejaVu Sans", fontsize=11];
+  edge [style=dashed, arrowhead=open, fontname="DejaVu Sans", fontsize=9];
+  Main [label="Application wiring\nMain"];
+  Cli [label="Presentation\nTodoCli"];
+  Service [label="Application services\nAccountService · ListService · TaskService"];
+  Repo [shape=box, label="«interfaces» Repository contracts\nUserRepository · TaskListRepository · TaskRepository"];
+  Memory [label="In-memory adapters\nInMemoryUserRepository · InMemoryTaskListRepository\nInMemoryTaskRepository"];
+  Model [label="Domain model\nUser · TaskList · Task · value objects"];
+  Main -> Cli [label="constructs"];
+  Main -> Service [label="injects"];
+  Main -> Memory [label="constructs"];
+  Cli -> Service [label="invokes"];
+  Cli -> Model [label="displays values"];
+  Service -> Repo [label="requires"];
+  Service -> Model [label="applies rules"];
+  Memory -> Repo [arrowhead=empty, label="realizes"];
+  Memory -> Model [label="stores"];
+}

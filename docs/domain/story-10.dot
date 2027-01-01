@@ -1,0 +1,21 @@
+digraph Story {
+graph [fontname="Noto Naskh Arabic", bgcolor="transparent", rankdir=LR, nodesep=0.22, ranksep=0.60];
+node [fontname="Noto Naskh Arabic", fontsize=14]; edge [fontname="Noto Naskh Arabic", fontsize=12];
+actor [shape=ellipse,label="کاربر"]; app [shape=ellipse,label="برنامه"];
+subgraph cluster_0 { label="مسیر اصلی"; fontname="Noto Naskh Arabic"; color="#1a6c5a";
+n00 [shape=box,label="1 · شناسه و وضعیت جدید را ارائه می‌کند"];
+n01 [shape=box,label="2 · مالکیت و تفاوت وضعیت جدید و فعلی را می‌سنجد"];
+n02 [shape=box,label="3 · وضعیت را ثبت می‌کند و شمار کارهای باز در نمایش بعدی به‌روز است"];
+n00 -> n01;
+n01 -> n02;
+}
+subgraph cluster_1 { label="مسیر جایگزین"; fontname="Noto Naskh Arabic"; color="#9e4138";
+n10 [shape=box,label="1 · شناسه قابل دسترسی نیست یا درخواست همان وضعیت فعلی است"];
+n11 [shape=box,label="2 · پیام رد را نمایش می‌دهد و وضعیت را حفظ می‌کند"];
+n10 -> n11;
+}
+i [shape=note,label="شناسه و وضعیت درخواستی"];
+work [shape=note,label="کار و خلاصه فهرست"];
+o [shape=note,label="نتیجه تغییر"];
+actor -> i -> n00; app -> work -> n01; n02 -> o; i -> n10; n11 -> o;
+}

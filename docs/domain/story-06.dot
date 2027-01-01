@@ -1,0 +1,21 @@
+digraph Story {
+graph [fontname="Noto Naskh Arabic", bgcolor="transparent", rankdir=LR, nodesep=0.22, ranksep=0.60];
+node [fontname="Noto Naskh Arabic", fontsize=14]; edge [fontname="Noto Naskh Arabic", fontsize=12];
+actor [shape=ellipse,label="کاربر"]; app [shape=ellipse,label="برنامه"];
+subgraph cluster_0 { label="مسیر اصلی"; fontname="Noto Naskh Arabic"; color="#1a6c5a";
+n00 [shape=box,label="1 · شناسه فهرست را ارائه می‌کند"];
+n01 [shape=box,label="2 · مالکیت و نبود هیچ کاری را بررسی می‌کند"];
+n02 [shape=box,label="3 · فهرست خالی را حذف و نتیجه را نمایش می‌دهد"];
+n00 -> n01;
+n01 -> n02;
+}
+subgraph cluster_1 { label="مسیر جایگزین"; fontname="Noto Naskh Arabic"; color="#9e4138";
+n10 [shape=box,label="1 · شناسه ناموجود یا غیرخودی است، یا فهرست کار دارد"];
+n11 [shape=box,label="2 · پیام متناسب را نمایش می‌دهد و فهرست را نگه می‌دارد"];
+n10 -> n11;
+}
+i [shape=note,label="شناسه فهرست"];
+work [shape=note,label="فهرست و کارهای آن"];
+o [shape=note,label="نتیجه حذف"];
+actor -> i -> n00; app -> work -> n01; n02 -> o; i -> n10; n11 -> o;
+}
