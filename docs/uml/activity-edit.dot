@@ -1,0 +1,32 @@
+digraph EditActivity {
+  graph [rankdir=TB, nodesep=0.35, ranksep=0.30, bgcolor=transparent];
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="filled,rounded", fillcolor="#edf6f3"];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  start [shape=circle, fixedsize=true, width=0.15, label="", fillcolor="#263e38"];
+  stop [shape=doublecircle, fixedsize=true, width=0.18, label="", fillcolor="#263e38"];
+  auth [shape=diamond, label="Signed in?"];
+  id [label="Read task ID"];
+  own [shape=diamond, label="Found and owned?"];
+  open [shape=diamond, label="Task open?"];
+  edit [label="Read new values and validate"];
+  valid [shape=diamond, label="All new values valid?"];
+  save [label="Save one replacement Task"];
+  stored [shape=diamond, label="Saved?"];
+  guest [label="Ask user to sign in"];
+  missing [label="Show item not found"];
+  closed [label="Reject editing completed task"];
+  invalid [label="Show input error"];
+  failed [label="Show data access error"];
+  success [label="Show successful edit"];
+  start -> auth;
+  auth -> id [label="[yes]"]; auth -> guest [label="[no]"];
+  id -> own;
+  own -> open [label="[yes]"]; own -> missing [label="[no]"];
+  own -> failed [style=dashed, label="[lookup failure]"];
+  open -> edit [label="[yes]"]; open -> closed [label="[no]"];
+  edit -> valid;
+  valid -> save [label="[yes]"]; valid -> invalid [label="[no]"];
+  save -> stored;
+  stored -> success [label="[yes]"]; stored -> failed [label="[no]"];
+  guest -> stop; missing -> stop; closed -> stop; invalid -> stop; failed -> stop; success -> stop;
+}

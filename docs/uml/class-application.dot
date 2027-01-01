@@ -1,0 +1,25 @@
+digraph ApplicationClasses {
+  graph [rankdir=TB, ranksep=0.5, nodesep=0.35, bgcolor=transparent];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#edf6f3"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#395a53"];
+  Main [label="{Main|«static» +main(args): void\l«static» ~run(input, output, clock): void\l}"];
+  Cli [label="{TodoCli|-accounts: AccountService\l-lists: ListService\l-tasks: TaskService\l-input: BufferedReader\l-output: PrintWriter\l|+TodoCli(accounts, lists, tasks, input, output)\l+run(): void\l}"];
+  Account [label="{AccountService|-users: UserRepository\l-session: Session\l-hasher: PasswordHasher\l|+AccountService(users, session)\l+isSignedIn(): boolean\l+register(username, password): void\l+login(username, password): void\l+logout(): void\l}"];
+  Lists [label="{ListService|-lists: TaskListRepository\l-tasks: TaskRepository\l-session: Session\l|+ListService(lists, tasks, session)\l+createList(rawName): TaskList\l+lists(): List\<ListSummary\>\l+deleteList(id): void\l+list(id): TaskList\l}"];
+  Tasks [label="{TaskService|-lists: TaskListRepository\l-tasks: TaskRepository\l-session: Session\l-clock: Clock\l|+TaskService(lists, tasks, session, clock)\l+addTask(listId, rawTitle, priority, dueDate): Task\l+tasks(listId): List\<Task\>\l+task(id): Task\l+editableTask(id): Task\l+editTask(id, title, priority, dueDate, changeDueDate): Task\l+changeStatus(id, completed): Task\l+deleteTask(id): void\l+overdueTasks(): List\<OverdueTask\>\l}"];
+  Session [label="{Session|-userId: Long [0..1]\l|+isSignedIn(): boolean\l~requireUser(): long\l~signIn(id): void\l~signOut(): void\l}"];
+  Hasher [label="{PasswordHasher|-random: SecureRandom\l|~hash(password): String\l~matches(password, stored): boolean\l}"];
+  Owned [label="{OwnedLists|«static» ~find(lists, id, owner): TaskList\l«static» ~notFound(): DomainException\l}"];
+  Rules [label="{AccountRules|«static» ~validatePassword(password): void\l}"];
+  Main -> Cli [style=dashed, arrowhead=open, label="creates"];
+  Cli -> Account [arrowhead=open];
+  Cli -> Lists [arrowhead=open];
+  Cli -> Tasks [arrowhead=open];
+  Account -> Session [arrowhead=open];
+  Lists -> Session [arrowhead=open];
+  Tasks -> Session [arrowhead=open];
+  Account -> Hasher [arrowhead=open];
+  Account -> Rules [style=dashed, arrowhead=open];
+  Lists -> Owned [style=dashed, arrowhead=open];
+  Tasks -> Owned [style=dashed, arrowhead=open];
+}
