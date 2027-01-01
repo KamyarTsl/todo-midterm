@@ -1,25 +1,29 @@
 digraph ApplicationClasses {
-  graph [rankdir=TB, ranksep=0.5, nodesep=0.35, bgcolor=transparent];
-  node [shape=record, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#edf6f3"];
+  graph [rankdir=TB, ranksep=0.42, nodesep=0.2, bgcolor=transparent];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11, style=filled, fillcolor="#edf6f3"];
   edge [fontname="DejaVu Sans", fontsize=9, color="#395a53"];
-  Main [label="{Main|«static» +main(args): void\l«static» ~run(input, output, clock): void\l}"];
-  Cli [label="{TodoCli|-accounts: AccountService\l-lists: ListService\l-tasks: TaskService\l-input: BufferedReader\l-output: PrintWriter\l|+TodoCli(accounts, lists, tasks, input, output)\l+run(): void\l}"];
-  Account [label="{AccountService|-users: UserRepository\l-session: Session\l-hasher: PasswordHasher\l|+AccountService(users, session)\l+isSignedIn(): boolean\l+register(username, password): void\l+login(username, password): void\l+logout(): void\l}"];
-  Lists [label="{ListService|-lists: TaskListRepository\l-tasks: TaskRepository\l-session: Session\l|+ListService(lists, tasks, session)\l+createList(rawName): TaskList\l+lists(): List\<ListSummary\>\l+deleteList(id): void\l+list(id): TaskList\l}"];
-  Tasks [label="{TaskService|-lists: TaskListRepository\l-tasks: TaskRepository\l-session: Session\l-clock: Clock\l|+TaskService(lists, tasks, session, clock)\l+addTask(listId, rawTitle, priority, dueDate): Task\l+tasks(listId): List\<Task\>\l+task(id): Task\l+editableTask(id): Task\l+editTask(id, title, priority, dueDate, changeDueDate): Task\l+changeStatus(id, completed): Task\l+deleteTask(id): void\l+overdueTasks(): List\<OverdueTask\>\l}"];
-  Session [label="{Session|-userId: Long [0..1]\l|+isSignedIn(): boolean\l~requireUser(): long\l~signIn(id): void\l~signOut(): void\l}"];
-  Hasher [label="{PasswordHasher|-random: SecureRandom\l|~hash(password): String\l~matches(password, stored): boolean\l}"];
-  Owned [label="{OwnedLists|«static» ~find(lists, id, owner): TaskList\l«static» ~notFound(): DomainException\l}"];
-  Rules [label="{AccountRules|«static» ~validatePassword(password): void\l}"];
+  Main [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>Main</B></TD></TR><HR/><TR><TD ALIGN="LEFT">«static» +main(args): void<BR ALIGN="LEFT"/>«static» ~run(input, output, clock): void</TD></TR></TABLE>>];
+  Cli [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>TodoCli</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-accounts: AccountService<BR ALIGN="LEFT"/>-lists: ListService<BR ALIGN="LEFT"/>-tasks: TaskService<BR ALIGN="LEFT"/>-input: BufferedReader<BR ALIGN="LEFT"/>-output: PrintWriter</TD></TR><HR/><TR><TD ALIGN="LEFT">+TodoCli(accounts, lists, tasks,<BR ALIGN="LEFT"/>   input, output)<BR ALIGN="LEFT"/>+run(): void</TD></TR></TABLE>>];
+  Account [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>AccountService</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-users: UserRepository<BR ALIGN="LEFT"/>-session: Session<BR ALIGN="LEFT"/>-hasher: PasswordHasher</TD></TR><HR/><TR><TD ALIGN="LEFT">+AccountService(users, session)<BR ALIGN="LEFT"/>+isSignedIn(): boolean<BR ALIGN="LEFT"/>+register(username, password): void<BR ALIGN="LEFT"/>+login(username, password): void<BR ALIGN="LEFT"/>+logout(): void</TD></TR></TABLE>>];
+  Lists [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>ListService</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-lists: TaskListRepository<BR ALIGN="LEFT"/>-tasks: TaskRepository<BR ALIGN="LEFT"/>-session: Session</TD></TR><HR/><TR><TD ALIGN="LEFT">+ListService(lists, tasks, session)<BR ALIGN="LEFT"/>+createList(rawName): TaskList<BR ALIGN="LEFT"/>+lists(): List&lt;ListSummary&gt;<BR ALIGN="LEFT"/>+deleteList(id): void<BR ALIGN="LEFT"/>+list(id): TaskList</TD></TR></TABLE>>];
+  Tasks [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>TaskService</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-lists: TaskListRepository<BR ALIGN="LEFT"/>-tasks: TaskRepository<BR ALIGN="LEFT"/>-session: Session<BR ALIGN="LEFT"/>-clock: Clock</TD></TR><HR/><TR><TD ALIGN="LEFT">+TaskService(lists, tasks, session, clock)<BR ALIGN="LEFT"/>+addTask(listId, rawTitle,<BR ALIGN="LEFT"/>   priority, dueDate): Task<BR ALIGN="LEFT"/>+tasks(listId): List&lt;Task&gt;<BR ALIGN="LEFT"/>+task(id): Task<BR ALIGN="LEFT"/>+editableTask(id): Task<BR ALIGN="LEFT"/>+editTask(id, title, priority,<BR ALIGN="LEFT"/>   dueDate, changeDueDate): Task<BR ALIGN="LEFT"/>+changeStatus(id, completed): Task<BR ALIGN="LEFT"/>+deleteTask(id): void<BR ALIGN="LEFT"/>+overdueTasks(): List&lt;OverdueTask&gt;</TD></TR></TABLE>>];
+  Session [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>Session</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-userId: Long [0..1]</TD></TR><HR/><TR><TD ALIGN="LEFT">+isSignedIn(): boolean<BR ALIGN="LEFT"/>~requireUser(): long<BR ALIGN="LEFT"/>~signIn(id): void<BR ALIGN="LEFT"/>~signOut(): void</TD></TR></TABLE>>];
+  Hasher [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>PasswordHasher</B></TD></TR><HR/><TR><TD ALIGN="LEFT">-random: SecureRandom</TD></TR><HR/><TR><TD ALIGN="LEFT">~hash(password): String<BR ALIGN="LEFT"/>~matches(password, stored): boolean</TD></TR></TABLE>>];
+  Owned [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>OwnedLists</B></TD></TR><HR/><TR><TD ALIGN="LEFT">«static» ~find(lists, id, owner): TaskList<BR ALIGN="LEFT"/>«static» ~notFound(): DomainException</TD></TR></TABLE>>];
+  Rules [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="3" BGCOLOR="#edf6f3"><TR><TD ALIGN="CENTER"><B>AccountRules</B></TD></TR><HR/><TR><TD ALIGN="LEFT">«static» ~validatePassword(password): void</TD></TR></TABLE>>];
   Main -> Cli [style=dashed, arrowhead=open, label="creates"];
   Cli -> Account [arrowhead=open];
-  Cli -> Lists [arrowhead=open];
-  Cli -> Tasks [arrowhead=open];
-  Account -> Session [arrowhead=open];
-  Lists -> Session [arrowhead=open];
+  Cli -> Lists [arrowhead=open,constraint=false];
+  Cli -> Tasks [arrowhead=open,constraint=false];
+  Account -> Session [arrowhead=open,constraint=false];
+  Lists -> Session [arrowhead=open,constraint=false];
   Tasks -> Session [arrowhead=open];
   Account -> Hasher [arrowhead=open];
   Account -> Rules [style=dashed, arrowhead=open];
   Lists -> Owned [style=dashed, arrowhead=open];
   Tasks -> Owned [style=dashed, arrowhead=open];
+  Account -> Lists -> Tasks -> Owned [style=invis];
+  {rank=same; Cli; Rules}
+  {rank=same; Account; Hasher}
+  {rank=same; Lists; Session}
 }
