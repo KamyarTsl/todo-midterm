@@ -32,6 +32,10 @@ public final class TodoService {
         this.clock = clock;
     }
 
+    public boolean isSignedIn() {
+        return session.isSignedIn();
+    }
+
     public void register(String rawUsername, String password) {
         Username username = new Username(rawUsername);
         AccountRules.validatePassword(password);
@@ -95,6 +99,10 @@ public final class TodoService {
         return task;
     }
 
+    public TaskList list(long id) {
+        return ownList(id);
+    }
+
     public List<Task> tasks(long listId) {
         ownList(listId);
         return tasksOf(listId);
@@ -110,9 +118,14 @@ public final class TodoService {
         return task;
     }
 
-    public Task editTask(long id, String rawTitle, Priority priority, LocalDate dueDate) {
+    public Task editableTask(long id) {
         Task original = task(id);
         original.requireOpen();
+        return original;
+    }
+
+    public Task editTask(long id, String rawTitle, Priority priority, LocalDate dueDate) {
+        Task original = editableTask(id);
         Task modified = original.revise(new TaskTitle(rawTitle), priority, dueDate, LocalDate.now(clock));
         tasks.put(id, modified);
         return modified;
