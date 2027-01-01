@@ -1,0 +1,12 @@
+digraph ObjectSnapshot {
+  graph [rankdir=TB, nodesep=0.47, bgcolor=transparent];
+  node [shape=plain, fontname="DejaVu Sans"];
+  edge [dir=none, fontsize=10, fontname="DejaVu Sans"];
+  alice [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" BGCOLOR="#edf6f3"><TR><TD><U>alice : User</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR ALIGN="LEFT"/>username = Username("alice")</TD></TR></TABLE>>];
+  work [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" BGCOLOR="#edf6f3"><TR><TD><U>work : TaskList</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR ALIGN="LEFT"/>ownerId = 1<BR ALIGN="LEFT"/>name = ListName("Work")</TD></TR></TABLE>>];
+  mail [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" BGCOLOR="#edf6f3"><TR><TD><U>mail : Task</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 1<BR ALIGN="LEFT"/>listId = 1<BR ALIGN="LEFT"/>title = TaskTitle("Mail")<BR ALIGN="LEFT"/>priority = LOW<BR ALIGN="LEFT"/>dueDate = null<BR ALIGN="LEFT"/>completed = true</TD></TR></TABLE>>];
+  call [label=<<TABLE BORDER="1" CELLBORDER="0" CELLPADDING="6" BGCOLOR="#edf6f3"><TR><TD><U>call : Task</U></TD></TR><HR/><TR><TD ALIGN="LEFT">id = 2<BR ALIGN="LEFT"/>listId = 1<BR ALIGN="LEFT"/>title = TaskTitle("Call")<BR ALIGN="LEFT"/>priority = HIGH<BR ALIGN="LEFT"/>dueDate = null<BR ALIGN="LEFT"/>completed = false</TD></TR></TABLE>>];
+  alice -> work [label="owns"];
+  work -> mail [label="contains"];
+  work -> call [label="contains"];
+}
